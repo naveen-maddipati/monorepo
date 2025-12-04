@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/schema",
+  "$id": "FeatureCrud",
+  "title": "Generate a CRUD Feature",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "The name of the feature (e.g., 'products', 'orders')",
+      "$default": {
+        "$source": "argv",
+        "index": 0
+      },
+      "x-prompt": "What name would you like to use for this feature?"
+    },
+    "project": {
+      "type": "string",
+      "description": "The name of the project to add the feature to",
+      "x-prompt": "Which project should this feature be added to?"
+    },
+    "directory": {
+      "type": "string",
+      "description": "Directory where the feature should be created (relative to project src)",
+      "default": "lib/features"
+    }
+  },
+  "required": ["name", "project"]
+}

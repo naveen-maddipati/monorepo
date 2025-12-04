@@ -1,0 +1,9 @@
+{
+  "executors": {
+    "deploy": {
+      "implementation": "./src/executors/deploy/deploy",
+      "schema": "./src/executors/deploy/schema.json",
+      "description": "Deploy application to specified environment"
+    }
+  }
+}

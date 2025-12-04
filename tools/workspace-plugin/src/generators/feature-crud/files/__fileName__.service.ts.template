@@ -1,0 +1,102 @@
+import { Injectable } from '@angular/core';
+import { Observable, of, delay, map } from 'rxjs';
+import { <%= className %> } from './<%= fileName %>.model';
+
+@Injectable({
+  providedIn: 'root',
+})
+export class <%= className %>Service {
+  // Mock data store - replace with actual HTTP calls
+  private mockData: <%= className %>[] = [
+    {
+      id: 1,
+      name: 'Sample <%= className %> 1',
+      description: 'This is a sample <%= propertyName %>',
+      createdAt: new Date('2024-01-01'),
+      updatedAt: new Date('2024-01-01'),
+    },
+    {
+      id: 2,
+      name: 'Sample <%= className %> 2',
+      description: 'Another sample <%= propertyName %>',
+      createdAt: new Date('2024-01-02'),
+      updatedAt: new Date('2024-01-02'),
+    },
+  ];
+
+  private nextId = 3;
+
+  constructor() {}
+
+  /**
+   * Get all <%= propertyName %>
+   * TODO: Replace with actual HTTP call
+   * Example: return this.http.get<<%= className %>[]>('/api/<%= fileName %>')
+   */
+  getAll(): Observable<<%= className %>[]> {
+    return of([...this.mockData]).pipe(delay(500));
+  }
+
+  /**
+   * Get a single <%= propertyName %> by ID
+   * TODO: Replace with actual HTTP call
+   * Example: return this.http.get<<%= className %>>(`/api/<%= fileName %>/${id}`)
+   */
+  getById(id: number): Observable<<%= className %>> {
+    const item = this.mockData.find((item) => item.id === id);
+    if (!item) {
+      throw new Error('<%= className %> not found');
+    }
+    return of({ ...item }).pipe(delay(300));
+  }
+
+  /**
+   * Create a new <%= propertyName %>
+   * TODO: Replace with actual HTTP call
+   * Example: return this.http.post<<%= className %>>('/api/<%= fileName %>', data)
+   */
+  create(data: Partial<<%= className %>>): Observable<<%= className %>> {
+    const newItem: <%= className %> = {
+      id: this.nextId++,
+      name: data.name || '',
+      description: data.description,
+      createdAt: new Date(),
+      updatedAt: new Date(),
+    };
+    this.mockData.push(newItem);
+    return of(newItem).pipe(delay(500));
+  }
+
+  /**
+   * Update an existing <%= propertyName %>
+   * TODO: Replace with actual HTTP call
+   * Example: return this.http.put<<%= className %>>(`/api/<%= fileName %>/${id}`, data)
+   */
+  update(id: number, data: Partial<<%= className %>>): Observable<<%= className %>> {
+    const index = this.mockData.findIndex((item) => item.id === id);
+    if (index === -1) {
+      throw new Error('<%= className %> not found');
+    }
+    
+    this.mockData[index] = {
+      ...this.mockData[index],
+      ...data,
+      updatedAt: new Date(),
+    };
+    
+    return of(this.mockData[index]).pipe(delay(500));
+  }
+
+  /**
+   * Delete a <%= propertyName %>
+   * TODO: Replace with actual HTTP call
+   * Example: return this.http.delete<void>(`/api/<%= fileName %>/${id}`)
+   */
+  delete(id: number): Observable<void> {
+    const index = this.mockData.findIndex((item) => item.id === id);
+    if (index !== -1) {
+      this.mockData.splice(index, 1);
+    }
+    return of(void 0).pipe(delay(300));
+  }
+}

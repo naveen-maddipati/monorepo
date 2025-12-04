@@ -14,7 +14,19 @@
     "skipLibCheck": true,
     "skipDefaultLibCheck": true,
     "baseUrl": ".",
-    "paths": {}
+    "paths": {
+      "@ecommerce-platform/ui": ["libs/ui/src/index.ts"],
+      "@ecommerce-platform/data-access": ["libs/data-access/src/index.ts"],
+      "@ecommerce-platform/utils": ["libs/utils/src/index.ts"],
+      "@ecommerce-platform/features/products": [
+        "libs/features/products/src/index.ts"
+      ],
+      "@ecommerce-platform/features/cart": ["libs/features/cart/src/index.ts"],
+      "@ecommerce-platform/features/auth": ["libs/features/auth/src/index.ts"],
+      "@ecommerce-platform/workspace-plugin": [
+        "tools/workspace-plugin/src/index.ts"
+      ]
+    }
   },
   "exclude": ["node_modules", "tmp"]
 }

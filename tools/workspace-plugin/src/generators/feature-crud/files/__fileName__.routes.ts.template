@@ -1,0 +1,37 @@
+import { Route } from '@angular/router';
+import { <%= className %>ListComponent } from './<%= fileName %>-list.component';
+import { <%= className %>DetailComponent } from './<%= fileName %>-detail.component';
+import { <%= className %>FormComponent } from './<%= fileName %>-form.component';
+
+/**
+ * Routes for <%= className %> feature
+ * 
+ * Usage in your app routes:
+ * 
+ * import { <%= propertyName %>Routes } from './features/<%= fileName %>/<%= fileName %>.routes';
+ * 
+ * export const appRoutes: Route[] = [
+ *   {
+ *     path: '<%= fileName %>',
+ *     children: <%= propertyName %>Routes
+ *   }
+ * ];
+ */
+export const <%= propertyName %>Routes: Route[] = [
+  {
+    path: '',
+    component: <%= className %>ListComponent,
+  },
+  {
+    path: 'new',
+    component: <%= className %>FormComponent,
+  },
+  {
+    path: ':id',
+    component: <%= className %>DetailComponent,
+  },
+  {
+    path: ':id/edit',
+    component: <%= className %>FormComponent,
+  },
+];

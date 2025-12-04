@@ -1,0 +1,9 @@
+{
+  "generators": {
+    "feature-crud": {
+      "factory": "./src/generators/feature-crud/feature-crud",
+      "schema": "./src/generators/feature-crud/schema.json",
+      "description": "Generate a CRUD feature with list, detail, and form components"
+    }
+  }
+}

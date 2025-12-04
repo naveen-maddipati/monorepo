@@ -1,0 +1,13 @@
+// Export all components
+export * from './<%= fileName %>-list.component';
+export * from './<%= fileName %>-detail.component';
+export * from './<%= fileName %>-form.component';
+
+// Export service
+export * from './<%= fileName %>.service';
+
+// Export model
+export * from './<%= fileName %>.model';
+
+// Export routes
+export * from './<%= fileName %>.routes';
